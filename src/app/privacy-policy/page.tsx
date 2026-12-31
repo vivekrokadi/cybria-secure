@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   title: "Privacy Policy | Cybria Secure",
   description: "Privacy Policy for Cybria Secure — how we collect, use and protect your personal information.",
   alternates: { canonical: "https://www.cybriasecure.com/privacy-policy" },
-  robots: "noindex, follow",
 };
 
 const sections = [
