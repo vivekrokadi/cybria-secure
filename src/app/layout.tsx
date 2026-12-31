@@ -1,4 +1,6 @@
+
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Outfit } from 'next/font/google'
 import './globals.css'
 import Header from '../components/Header'
@@ -62,31 +64,82 @@ const jsonLd = {
   priceRange: '₹₹₹',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="en" className={outfit.variable}>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
       </head>
+
       <body
         className="min-h-screen bg-[#0b1220] text-white font-sans antialiased overflow-x-hidden"
         style={{ fontFamily: 'var(--font-outfit), system-ui, sans-serif' }}
         suppressHydrationWarning
       >
-        
+        {/* Google Tag Manager */}
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){
+                w[l]=w[l]||[];
+                w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true;
+                j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-T6KJVWWS');
+            `,
+          }}
+        />
+
+        {/* Google Tag Manager - No JavaScript fallback */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-T6KJVWWS"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+
         <Header />
         <main className="pt-16">{children}</main>
         <Footer />
         <WhatsAppWidget />
+
         <Toaster
           position="top-right"
           toastOptions={{
             duration: 4000,
-            style: { background: '#1e293b', color: '#fff', border: '1px solid #334155', fontFamily: 'var(--font-outfit), system-ui, sans-serif' },
-            success: { iconTheme: { primary: '#10b981', secondary: '#fff' } },
-            error: { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
+            style: {
+              background: '#1e293b',
+              color: '#fff',
+              border: '1px solid #334155',
+              fontFamily: 'var(--font-outfit), system-ui, sans-serif',
+            },
+            success: {
+              iconTheme: { primary: '#10b981', secondary: '#fff' },
+            },
+            error: {
+              iconTheme: { primary: '#ef4444', secondary: '#fff' },
+            },
           }}
         />
       </body>
